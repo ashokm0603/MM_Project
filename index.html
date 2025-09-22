@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mushroom Mates</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        /* Import the new font from Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Light biscotti background */
+            background-color: #FFF8DC; 
+            /* Dark brown text color */
+            color: #5C4033;
+            overflow-x: hidden; /* Prevents horizontal scroll from animations */
+        }
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column; /* Stacks children vertically */
+            align-items: center;
+            justify-content: center;
+            /* Light biscotti background */
+            background-color: #FFF8DC;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+        .splash-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* Style for the "Mushroom Mates" text */
+        .splash-text {
+            font-family: 'Indie Flower', cursive; /* Apply the new font */
+            font-size: 3rem; /* Larger font size */
+            color: #5C4033;
+            margin-top: 1rem;
+            opacity: 0;
+            animation: text-pop-in 1s forwards; /* Apply the animation */
+            animation-delay: 0.5s; /* Delay the text animation slightly after the logo */
+        }
+        /* Define keyframes for the reveal animation */
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Define keyframes for the text animation */
+        @keyframes text-pop-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        /* Class to apply the reveal animation */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        /* Class to trigger the reveal animation */
+        .reveal-element.revealed {
+            animation: reveal 0.8s forwards;
+        }
+        
+        /* Keyframes for the header reveal animation */
+        @keyframes header-reveal-animation {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Class to apply the header animation */
+        .header-reveal {
+            animation: header-reveal-animation 0.8s forwards;
+        }
+
+        /* Dynamic header shadow */
+        .header-scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button hover animation */
+        .btn-hover-scale:hover {
+            transform: scale(1.05);
+        }
+
+        /* Card lift animation on hover */
+        .card-lift-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="splash-screen" class="splash-screen">
+        <img src="images/logo-198x66.JPG" alt="Mushroom Mates " class="w-64 h-auto animate-pulse">
+        <span class="splash-text">Mushroom Mates</span>
+    </div>
+
+    <header id="main-header" class="header-reveal bg-[#FAFAD2] text-[#5C4033] shadow-md sticky top-0 z-50 transition-shadow duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home-section" class="text-2xl font-bold tracking-tight">Mushroom Mates</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home-section" class="hover:text-[#2E8B57] transition duration-300">Home</a>
+                <a href="#products-section" class="hover:text-[#2E8B57] transition duration-300">Products</a>
+                <a href="#blog-section" class="hover:text-[#2E8B57] transition duration-300">Blog</a>
+                <a href="#contact-section" class="hover:text-[#2E8B57] transition duration-300">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FAFAD2] py-2 px-6 space-y-2">
+            <a href="#home-section" class="block py-2 text-center hover:bg-[#F0E68C] rounded">Home</a>
+            <a href="#products-section" class="block py-2 text-center hover:bg-[#F0E68C] rounded">Products</a>
+            <a href="#blog-section" class="block py-2 text-center hover:bg-[#F0E68C] rounded">Blog</a>
+            <a href="#contact-section" class="block py-2 text-center hover:bg-[#F0E68C] rounded">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="home-section" class="pb-12 reveal-element">
+            <div class="relative bg-cover bg-center rounded-2xl overflow-hidden mb-12" style="background-image: url(https://png.pngtree.com/thumb_back/fh260/background/20241023/pngtree-mushroom-wallpaper-fantasy-4k-light-jungle-generative-ai-background-image_16445332.jpg);">
+                <div class="absolute inset-0 bg-black opacity-30"></div>
+                <div class="relative z-10 p-8 sm:p-16 text-white text-center">
+                    <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 drop-shadow-lg">Experience the Magic of Mushrooms</h1>
+                    <p class="text-lg sm:text-2xl font-light mb-6">Discover nature's finest flavors and health benefits.</p>
+                    <a href="#products-section" class="bg-[#FAFAD2] text-[#5C4033] font-semibold py-3 px-8 rounded-full hover:bg-[#F0E68C] transition duration-300 transform btn-hover-scale inline-block">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 md:p-12 rounded-2xl card-shadow mb-12 flex flex-col md:flex-row items-center justify-between reveal-element">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-4">Product of the Day:</h2>
+                    <h3 id="potd-name" class="text-2xl font-semibold text-[#2E8B57] mb-2"></h3>
+                    <p id="potd-description" class="text-lg mb-4"></p>
+                    <p id="potd-price" class="text-xl font-bold text-[#2E8B57]"></p>
+                </div>
+                <div class="md:w-1/2 mt-6 md:mt-0 flex justify-center">
+                    <img id="potd-image" src="" alt="Product of the Day" class="w-full md:w-2/3 h-auto rounded-xl">
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-center mb-8 reveal-element">Our Best Sellers</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-2xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                        <img src="https://placehold.co/300x200/94b49f/ffffff?text=Shiitake" alt="Shiitake Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Fresh Shiitake</h3>
+                        <p class="text-gray-600 mb-4">Earthy and savory, perfect for stir-fries and soups.</p>
+                        <span class="text-xl font-bold text-[#2E8B57]">$14.99 / lb</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                        <img src="https://placehold.co/300x200/94b49f/ffffff?text=Oyster" alt="Oyster Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Oyster Mushrooms</h3>
+                        <p class="text-gray-600 mb-4">Delicate texture and a mild, sweet flavor.</p>
+                        <span class="text-xl font-bold text-[#2E8B57]">$12.99 / lb</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                        <img src="https://placehold.co/300x200/94b49f/ffffff?text=Truffle" alt="Truffle Oil" class="w-full h-48 object-cover rounded-xl mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Black Truffle Oil</h3>
+                        <p class="text-gray-600 mb-4">A rich, aromatic drizzle for pasta and salads.</p>
+                        <span class="text-xl font-bold text-[#2E8B57]">$29.99 / bottle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#FAFAD2] p-8 md:p-12 rounded-2xl reveal-element">
+                <h2 class="text-3xl font-bold text-center mb-8">What Our Customers Say</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl card-shadow transition duration-300 card-lift-hover reveal-element">
+                        <p class="italic text-gray-700 mb-4">"The best mushrooms I've ever tasted! So fresh and full of flavor. The King Oysters are a weekly staple in my kitchen now."</p>
+                        <p class="font-semibold text-right">- Jamie L.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl card-shadow transition duration-300 card-lift-hover reveal-element">
+                        <p class="italic text-gray-700 mb-4">"I love the variety and the quality. The dried Shiitake mushrooms are perfect for my winter stews. Highly recommend!"</p>
+                        <p class="font-semibold text-right">- Sarah M.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products-section" class="py-12 reveal-element">
+            <h2 class="text-4xl font-bold text-center mb-8">Our Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                    <h3 class="text-3xl font-bold mt-8 mb-4 reveal-element">Fresh Mushrooms</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                            <img src="https://placehold.co/300x200/94b49f/ffffff?text=Enoki" alt="Enoki Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <h4 class="text-lg font-semibold mb-2">Enoki Mushrooms</h4>
+                            <p class="text-sm text-gray-600 mb-2">Delicate, long-stemmed mushrooms with a mild flavor.</p>
+                            <p class="text-xl font-bold text-[#2E8B57] mb-4">$8.99 / pack</p>
+                            <button onclick="addToCart('Enoki Mushrooms')" class="bg-[#2E8B57] text-white px-6 py-2 rounded-full hover:bg-[#1E683E] transition duration-300 btn-hover-scale">Add to Cart</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                            <img src="https://placehold.co/300x200/94b49f/ffffff?text=Oyster" alt="Oyster Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <h4 class="text-lg font-semibold mb-2">Oyster Mushrooms</h4>
+                            <p class="text-sm text-gray-600 mb-2">A mild, savory flavor with a velvet-like texture.</p>
+                            <p class="text-xl font-bold text-[#2E8B57] mb-4">$12.99 / lb</p>
+                            <button onclick="addToCart('Oyster Mushrooms')" class="bg-[#2E8B57] text-white px-6 py-2 rounded-full hover:bg-[#1E683E] transition duration-300 btn-hover-scale">Add to Cart</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                            <img src="https://placehold.co/300x200/94b49f/ffffff?text=King+Oyster" alt="King Oyster Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <h4 class="text-lg font-semibold mb-2">King Oyster</h4>
+                            <p class="text-sm text-gray-600 mb-2">Meaty texture, perfect as a vegan meat substitute.</p>
+                            <p class="text-xl font-bold text-[#2E8B57] mb-4">$15.99 / lb</p>
+                            <button onclick="addToCart('King Oyster')" class="bg-[#2E8B57] text-white px-6 py-2 rounded-full hover:bg-[#1E683E] transition duration-300 btn-hover-scale">Add to Cart</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                            <img src="https://placehold.co/300x200/94b49f/ffffff?text=Portobello" alt="Portobello Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <h4 class="text-lg font-semibold mb-2">Portobello Mushrooms</h4>
+                            <p class="text-sm text-gray-600 mb-2">Large, rich, and perfect for grilling or stuffing.</p>
+                            <p class="text-xl font-bold text-[#2E8B57] mb-4">$10.99 / pack</p>
+                            <button onclick="addToCart('Portobello Mushrooms')" class="bg-[#2E8B57] text-white px-6 py-2 rounded-full hover:bg-[#1E683E] transition duration-300 btn-hover-scale">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                    <h3 class="text-3xl font-bold mt-8 mb-4 reveal-element">Dried Mushrooms</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                            <img src="https://placehold.co/300x200/94b49f/ffffff?text=Dried+Shiitake" alt="Dried Shiitake Mushrooms" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <h4 class="text-lg font-semibold mb-2">Dried Shiitake</h4>
+                            <p class="text-sm text-gray-600 mb-2">Intense, smoky flavor for soups and sauces.</p>
+                            <p class="text-xl font-bold text-[#2E8B57] mb-4">$18.99 / bag</p>
+                            <button onclick="addToCart('Dried Shiitake')" class="bg-[#2E8B57] text-white px-6 py-2 rounded-full hover:bg-[#1E683E] transition duration-300 btn-hover-scale">Add to Cart</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl card-shadow text-center transition duration-300 card-lift-hover reveal-element">
+                            <img src="https://placehold.co/300x200/94b49f/ffffff?text=Dried+Truffle" alt="Dried Truffle Slices" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <h4 class="text-lg font-semibold mb-2">Dried Truffle Slices</h4>
+                            <p class="text-sm text-gray-600 mb-2">Earthy and luxurious, a gourmet addition.</p>
+                            <p class="text-xl font-bold text-[#2E8B57] mb-4">$45.99 / jar</p>
+                            <button onclick="addToCart('Dried Truffle Slices')" class="bg-[#2E8B57] text-white px-6 py-2 rounded-full hover:bg-[#1E683E] transition duration-300 btn-hover-scale">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog-section" class="py-12 reveal-element">
+            <h2 class="text-4xl font-bold text-center mb-8">The Mushroom Blog</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl card-shadow transition duration-300 card-lift-hover reveal-element">
+                    <img src="https://placehold.co/400x250/94b49f/ffffff?text=Health+Benefits" alt="Mushrooms for Health" class="w-full h-56 object-cover rounded-xl mb-4">
+                    <h3 class="text-xl font-bold mb-2">The Top 5 Health Benefits of Mushrooms</h3>
+                    <p class="text-sm text-gray-600 mb-4">From boosting immunity to supporting heart health, mushrooms are a true superfood. Learn about the science behind their nutritional power.</p>
+                    <a href="#" class="text-[#2E8B57] font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow transition duration-300 card-lift-hover reveal-element">
+                    <img src="https://placehold.co/400x250/94b49f/ffffff?text=Cooking+Tips" alt="Cooking with Mushrooms" class="w-full h-56 object-cover rounded-xl mb-4">
+                    <h3 class="text-xl font-bold mb-2">Quick and Easy Mushroom Cooking Tips</h3>
+                    <p class="text-sm text-gray-600 mb-4">Unsure how to cook your new mushrooms? We share our favorite techniques for perfect sautéed, roasted, and grilled mushrooms every time.</p>
+                    <a href="#" class="text-[#2E8B57] font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow transition duration-300 card-lift-hover reveal-element">
+                    <img src="https://placehold.co/400x250/94b49f/ffffff?text=Mushroom+Varieties" alt="Mushroom Varieties" class="w-full h-56 object-cover rounded-xl mb-4">
+                    <h3 class="text-xl font-bold mb-2">A Guide to Common Mushroom Varieties</h3>
+                    <p class="text-sm text-gray-600 mb-4">Explore the world of mushrooms with our guide to different types, their unique flavors, and best culinary uses.</p>
+                    <a href="#" class="text-[#2E8B57] font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="py-12 reveal-element">
+            <h2 class="text-4xl font-bold text-center mb-8">About & Contact</h2>
+            <div class="bg-white p-8 rounded-2xl card-shadow grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="reveal-element">
+                    <h3 class="text-2xl font-bold mb-4">Our Story</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        At Mushroom Mates, we are passionate about bringing the highest quality, most nutritious mushrooms to your table. We work directly with local farms that use sustainable practices, ensuring our products are not only delicious but also grown with care for the environment. Our mission is to promote mushrooms as a versatile superfood and a cornerstone of a healthy lifestyle.
+                    </p>
+                </div>
+                <div class="reveal-element">
+                    <h3 class="text-2xl font-bold mb-4">Get in Touch</h3>
+                    <p class="text-gray-700 mb-2"><strong>Address:</strong> 123 Forest Lane, Mycotown, USA</p>
+                    <p class="text-gray-700 mb-2"><strong>Email:</strong> contact@mushroommates.com</p>
+                    <p class="text-gray-700 mb-4"><strong>Phone:</strong> (123) 456-7890</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-[#2E8B57] hover:text-[#5C4033] transition duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 6.5C22 4.019 19.98 2 17.5 2h-11C4.019 2 2 4.019 2 6.5v11C2 19.981 4.019 22 6.5 22h11c2.481 0 4.5-2.019 4.5-4.5v-11zm-2 0c0-1.379-.621-2-2-2h-11c-1.379 0-2 .621-2 2v11c0 1.379.621 2 2 2h11c1.379 0 2-.621 2-2v-11zM12 7a5 5 0 100 10 5 5 0 000-10zM12 9a3 3 0 110 6 3 3 0 010-6zm5-2a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                        </a>
+                        <a href="#" class="text-[#2E8B57] hover:text-[#5C4033] transition duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.16-2.72-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.418 0-6.182 2.764-6.182 6.182 0 .484.053.951.144 1.403-5.145-.258-9.715-2.722-12.77-6.46-.532.912-.843 1.97-.843 3.102 0 2.146 1.096 4.032 2.766 5.143-.807-.025-1.564-.247-2.228-.616v.077c0 2.992 2.126 5.488 4.933 6.05-.519.141-1.066.216-1.635.216-.4 0-.79-.039-1.168-.111.782 2.454 3.056 4.246 5.765 4.295-2.115 1.657-4.786 2.648-7.728 2.648-.501 0-.996-.029-1.481-.087 2.73 1.75 5.968 2.775 9.473 2.775 11.36 0 17.56-9.42 17.56-17.56 0-.267-.015-.533-.048-.795.932-.674 1.745-1.516 2.386-2.521z"></path></svg>
+                        </a>
+                        <a href="#" class="text-[#2E8B57] hover:text-[#5C4033] transition duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 1.545a1.536 1.536 0 011.838 0l2.583 1.636 2.593-1.636a1.536 1.536 0 011.839 0L22.25 4.545a1.536 1.536 0 010 1.839l-1.636 2.583 1.636 2.593a1.536 1.536 0 010 1.839l-2.583 1.636-1.636 2.593a1.536 1.536 0 010 1.839l2.583 1.636 1.636 2.593a1.536 1.536 0 010 1.839l-2.583 1.636-2.593-1.636a1.536 1.536 0 01-1.839 0L12.315 22.25a1.536 1.536 0 01-1.838 0l-2.583-1.636-2.593 1.636a1.536 1.536 0 01-1.839 0L1.75 19.455a1.536 1.536 0 010-1.839l1.636-2.583L1.75 12.44a1.536 1.536 0 010-1.839l2.583-1.636 1.636-2.593a1.536 1.536 0 010-1.839L4.315 4.545a1.536 1.536 0 011.838 0l2.583 1.636L11.329 1.75a1.536 1.536 0 011.838 0z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#FAFAD2] text-[#5C4033] py-8 mt-12 text-center">
+        <p>&copy; 2024 Mushroom Mates. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Data for Product of the Day
+        const productOfTheDay = {
+            name: "Button Mushroom Pickle",
+            description: "A tangy and spicy pickle made with fresh button mushrooms. Perfect with rice or bread.",
+            price: "$9.99 / jar",
+            image: "https://placehold.co/400x300/94b49f/ffffff?text=Button+Mushroom+Pickle"
+        };
+        // Example products with prices for the cart summary
+        const allProducts = {
+            'Enoki Mushrooms': { name: 'Enoki Mushrooms', price: 8.99, unit: 'pack' },
+            'Oyster Mushrooms': { name: 'Oyster Mushrooms', price: 12.99, unit: 'lb' },
+            'King Oyster': { name: 'King Oyster', price: 15.99, unit: 'lb' },
+            'Portobello Mushrooms': { name: 'Portobello Mushrooms', price: 10.99, unit: 'pack' },
+            'Dried Shiitake': { name: 'Dried Shiitake', price: 18.99, unit: 'bag' },
+            'Dried Truffle Slices': { name: 'Dried Truffle Slices', price: 45.99, unit: 'jar' }
+        };
+
+        let cart = [];
+
+        // Function to update the Product of the Day section
+        function updateProductOfTheDay() {
+            document.getElementById('potd-name').textContent = productOfTheDay.name;
+            document.getElementById('potd-description').textContent = productOfTheDay.description;
+            document.getElementById('potd-price').textContent = productOfTheDay.price;
+            document.getElementById('potd-image').src = productOfTheDay.image;
+        }
+
+        // Function to add a product to the cart
+        function addToCart(productName) {
+            console.log(`${productName} added to cart!`);
+            // Add product to a simple cart array
+            if (allProducts[productName]) {
+                cart.push(allProducts[productName]);
+            }
+        }
+
+        // Toggle mobile menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Function to manage the splash screen and reveal content
+        function showSplashScreen() {
+            const splashScreen = document.getElementById('splash-screen');
+            splashScreen.classList.remove('hidden');
+
+            // Hide the splash screen after 2 seconds
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    // Trigger the header and scroll-based animations after the splash screen is gone
+                    setupScrollAnimations();
+                }, 500);
+            }, 2000);
+        }
+        
+        // Function to handle the dynamic header shadow on scroll
+        function setupHeaderShadow() {
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 0) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+        }
+
+
+        // Setup IntersectionObserver for scroll-based animations
+        function setupScrollAnimations() {
+            const revealElements = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.2
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProductOfTheDay();
+            showSplashScreen();
+            setupHeaderShadow();
+        });
+    </script>
+</body>
+</html>
